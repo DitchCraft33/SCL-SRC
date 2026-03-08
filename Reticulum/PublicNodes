@@ -1,0 +1,74 @@
+## Public Nodes
+
+Connect to the global Reticulum network.
+
+
+# Public Transport Nodes
+
+Community-maintained transport nodes. 
+Add them to your ~/.reticulum/config to connect to the global network. 
+Node availability may vary.
+
+TCP Transport Nodes:
+
+Name			        Host					              Port
+
+RNS Testnet Amsterdam   amsterdam.connect.reticulum.network   4965
+BetweenTheBorders	    reticulum.betweentheborders.com		  4242
+Chicago Nomadnet	    rns.chicagonomad.net			      4242
+NomadNode SEAsia	    rns.jaykayenn.net			          4242
+0rbit-Net		        93.95.227.8				              49952
+Beleth RNS Hub		    rns.beleth.net				          4242
+FireZen			        firezen.com				              4242
+Sydney RNS		        sydney.reticulum.au			          4242
+RNS Transport US-East	45.77.109.86				          4965
+noDNS1			        202.61.243.41				          4965
+noDNS2			        193.26.158.230				          4965
+
+
+# Example Config
+
+[[RNS Testnet Amsterdam]]
+  type = TCPClientInterface
+  enabled = yes
+  target_host = amsterdam.connect.reticulum.network
+  target_port = 4965
+
+[[Chicago Nomadnet TCP]]
+  type = TCPClientInterface
+  enabled = yes
+  target_host = rns.chicagonomad.net
+  target_port = 4242
+
+[[Beleth RNS Hub]]
+  type = TCPClientInterface
+  enabled = yes
+  target_host = rns.beleth.net
+  target_port = 4242
+
+
+# I2P Nodes (Anonymous)
+
+These nodes are accessible via I2P for anonymous connectivity. 
+Requires an I2P router running.
+
+Name			      B32 Address
+
+RNS Testnet I2P Hub   g3br23bvx3lq5uddcsjii74xgmn6y5q325ovrkq2zw2wbzbqgbuq.b32.i2p
+Chicago Nomad I2P	  fgtqx3pgwyd3bjcq4ojes47j7ynnw72luf2g3jeguhf5bbzkcuhq.b32.i2p
+0rbit-Net I2P		  3amqekrikkrvfoyor75tjnlxmswmxiprqx7wknrwsnb46x7kjwuq.b32.i2p
+
+
+# I2P Config Example
+
+[[I2P]]
+  type = I2PInterface
+  enabled = yes
+  connectable = yes
+  peers = kfamlmwnlw3acqfxip4x6kt53i2tr4ksp5h4qxwvxhoq7mchpolq.b32.i2p, g3br23bvx3lq5uddcsjii74xgmn6y5q325ovrkq2zw2wbzbqgbuq.b32.i2p
+
+# I2P Setup
+
+Install i2pd ( sudo apt install i2pd ) 
+Enable the SAM interface in /etc/i2pd/i2pd.conf 
+By setting sam.enabled = true.

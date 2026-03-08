@@ -1,0 +1,126 @@
+## Interfaces
+
+Connect Reticulum to different networks and radios.
+
+
+# Interface Types
+
+Reticulum supports many interface types. Here are the most common:
+
+Interface		    Use Case			         Requirements
+
+AutoInterface		Local network discovery		 LAN/WiFi
+TCPClientInterface	Connect to remote nodes		 Internet
+TCPServerInterface	Accept incoming connections	 Public IP or tunnel
+UDPInterface		Local broadcast			     LAN
+I2PInterface		Anonymous connections		 I2P router
+RNodeInterface		LoRa radio			         RNode hardware
+KISSInterface		Packet radio TNC		     TNC hardware
+
+
+# AutoInterface (LAN Discovery)
+
+Automatically discovers other Reticulum nodes on your local network. 
+Enabled by default.
+
+[[Default Interface]]
+  type = AutoInterface
+  enabled = yes
+
+# Advanced Options
+
+[[Default Interface]]
+  type = AutoInterface
+  enabled = yes
+  group_id = reticulum
+  discovery_scope = link
+  discovery_port = 29716
+  data_port = 42671
+
+# Group ID
+
+Nodes with the same group_id will discover each other. 
+Change this to create isolated networks.
+
+
+# TCPClientInterface (Connect to Server)
+
+Connect to a remote Reticulum node over the internet.
+
+[ ] Connect to Public Testnet
+
+[[RNS Testnet Amsterdam]]
+  type = TCPClientInterface
+  enabled = yes
+  target_host = amsterdam.connect.reticulum.network
+  target_port = 4965
+
+[ ] Connect to a Specific Server
+
+[[My Server]]
+  type = TCPClientInterface
+  enabled = yes
+  target_host = 192.168.1.100
+  target_port = 4242
+
+
+# TCPServerInterface (Accept Connections)
+
+Allow other nodes to connect to your server.
+
+[[TCP Server]]
+  type = TCPServerInterface
+  enabled = yes
+  listen_ip = 0.0.0.0
+  listen_port = 4242
+
+# Firewall
+
+Open port 4242 TCP in your firewall and router for external connections.
+
+
+# I2PInterface (Anonymous)
+
+Connect through the I2P anonymous network. 
+Requires an I2P router (i2pd or Java I2P).
+
+# Basic Setup:
+
+[[I2P]]
+  type = I2PInterface
+  enabled = yes
+  connectable = no
+
+# Accept Incoming (Run a Node):
+
+[[I2P]]
+  type = I2PInterface
+  enabled = yes
+  connectable = yes
+
+
+# RNodeInterface (LoRa Radio)
+
+Connect via LoRa radio using RNode hardware. 
+This enables long-range, off-grid communications.
+
+# Basic RNode Configuration:
+
+[[RNode LoRa]]
+  type = RNodeInterface
+  enabled = yes
+  port = /dev/ttyUSB0
+  frequency = 915000000
+  bandwidth = 125000
+  txpower = 17
+  spreadingfactor = 8
+  codingrate = 5
+
+
+Parameter	      Description		       Common Values
+
+frequency	      Center frequency (Hz)	   915000000 (US), 868000000 (EU)
+bandwidth	      Channel bandwidth (Hz)   125000, 250000, 500000
+txpower		      Transmit power (dBm)	   2-17 (check local regulations)
+spreadingfactor	  LoRa SF (7-12)		   8 balanced, 12 max range
+codingrate	      Error correction (5-8)   5 fast, 8 robust

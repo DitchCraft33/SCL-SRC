@@ -1,0 +1,81 @@
+## Troubleshooting
+
+Common issues and solutions.
+
+
+# "Command not found" after pip install
+
+Cause: pip installs commands to a directory not in your PATH.
+
+[ ] Solution 1: Reboot
+
+Log out and back in, or reboot. Many systems update PATH on login.
+
+[ ] Solution 2: Add to PATH
+
+Add pip's bin directory to your PATH:
+
+> Linux/macOS:
+
+Copyexport PATH=$PATH:~/.local/bin
+
+Add to ~/.bashrc or ~/.zshrc to make permanent.
+
+
+# "externally-managed-environment" Error
+
+Cause: Newer Debian/Ubuntu systems block pip to protect system packages (PEP 668).
+
+[ ] Solution 1: Use pipx
+
+sudo apt install pipx
+pipx ensurepath
+pipx install rns
+
+[ ] Solution 2: Use break-system-packages flag
+
+pip install rns --break-system-packages
+
+
+# No Interfaces Showing
+
+Cause: No interfaces enabled in config, or rnsd not running.
+
+Check rnsd is running:
+
+ps aux | grep rnsd
+
+# Reset config
+
+mv ~/.reticulum/config ~/.reticulum/config.bak
+rnsd
+
+This creates a fresh default config.
+
+
+# RNode Not Detected
+
+Cause: Wrong serial port, permissions, or device not in bootloader.
+
+Find the correct port:
+
+# List serial devices
+
+ls /dev/tty*
+
+On Linux, usually /dev/ttyUSB0 or /dev/ttyACM0
+
+# Fix permissions
+
+Add user to dialout group
+
+sudo usermod -a -G dialout $USER
+
+Log out and back in for changes to take effect
+
+
+# Getting Help
+
+Reticulum Manual   - markqvist.github.io/Reticulum/manual/
+GitHub Issues:     - github.com/markqvist/Reticulum/issues
+Matrix             - #reticulum:matrix.org

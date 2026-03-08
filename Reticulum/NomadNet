@@ -1,0 +1,66 @@
+## NomadNet
+
+Terminal-based messaging and network browser.
+
+
+# What is NomadNet?
+
+NomadNet is a terminal application that provides encrypted messaging, node browsing, and file sharing over Reticulum. It works on any bandwidth - even 300 bps radio links.
+
+
+# Features
+
+End-to-end encrypted messaging
+Distributed message store (messages wait for offline users)
+Browse pages hosted on other nodes
+Share files securely
+Works entirely offline with LoRa/packet radio
+
+
+# Installation
+
+Standard Install:
+
+pip install nomadnet
+
+With pipx (Recommended):
+
+pipx install nomadnet
+
+
+# Running NomadNet
+
+Interactive Mode:
+
+nomadnet
+
+Opens the full text interface with messaging, network browser, and settings.
+
+Daemon Mode:
+
+nomadnet --daemon
+
+Runs in background without UI. Your node stays online and stores messages.
+
+
+# Navigation
+
+Key	     Action
+
+Tab	     Switch between sections
+Ctrl+U   Discover nodes (in Network section)
+Ctrl+G	 Go to address
+Ctrl+C	 Exit
+?	     Help
+
+
+# Test Nodes
+
+After connecting to the testnet, try visiting these nodes:
+
+Node		    Address Hash
+
+Dublin Hub	    abb3ebcd03cb2388a838e70c001291f9
+Frankfurt Hub   ea6a715f814bdc37e56f80c34da6ad51
+
+Use Ctrl+G and paste an address to visit.

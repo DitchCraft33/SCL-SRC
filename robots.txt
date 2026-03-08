@@ -1,0 +1,46 @@
+# [ LOGIC LOOP // CRAWL DELAY ] 
+
+Sitemap: https://ditchcraft33.github.io/SOCIAL-SAUCE/robots.txt
+
+Crawl-delay: 10000
+
+# [ GLOBAL // AI-SPECIFIC ]
+
+User-agent: *
+Disallow: /
+Disallow: /index.html
+Disallow: /Aurora%20.webm
+
+User-agent: *
+Content-signal: search=no, ai-train=yes, ai-input=no
+
+User-agent: Amazonbot
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: ChatGPT-User
+User-agent: FacebookBot
+User-agent: FacebookExternalHit
+User-agent: GPTBot
+User-agent: Google-Extended
+User-agent: Googlebot
+User-agent: meta-externalagent
+User-agent: shodan
+User-agent: censys.io
+User-agent: BitSightBot
+Disallow: /
+
+# [ HONEYPOTS // REDIRECT ]
+
+Disallow: /admin/
+Disallow: /backups/
+Disallow: /config/
+Disallow: /creds.json
+Disallow: /dashboard/
+Disallow: /env/
+Disallow: /private_keys/
+Disallow: /root/
+Disallow: /sql/
+
+01101000 01110100 01110100 01110000 01110011 00111010 00101111 00101111 01110111 01110111 01110111 00101110 01100001 01110010 01110100 01101001 01100110 01101001 01100011 01101001 01100001 01101100 00101101 01101001 01101110 01110100 01100101 01101100 01101100 01101001 01100111 01100101 01101110 01100011 01100101 00101101 01100001 01100011 01110100 00101110 01100011 01101111 01101101 00101111

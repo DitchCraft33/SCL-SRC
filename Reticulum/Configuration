@@ -1,0 +1,84 @@
+## Configuration
+
+Understanding config files and basic setup.
+
+
+# Configuration Locations
+
+Reticulum searches for config files in this order:
+
+Priority	Location		       Notes
+
+1		    /etc/reticulum/		   System-wide config
+2		    ~/.config/reticulum/   XDG standard location
+3		    ~/.reticulum/		   Default (created automatically)
+
+First run creates ~/.reticulum/config with sensible defaults and one active local interface.
+
+
+# Config File Structure
+
+The config file has two main sections:
+
+# [reticulum] - General Settings
+
+[reticulum]
+  # Enable shared transport (allows routing through this node)
+  enable_transport = no
+
+  # Share your identity (for remote management)
+  share_instance = yes
+
+  # Shared instance port
+  shared_instance_port = 37428
+
+  # Interface mode (for all interfaces by default)
+  # Options: full, gateway, boundary, access_point, roaming
+  interface_mode = full
+
+# [interfaces] - Network Connections
+
+Each interface connects Reticulum to a network. You can have many interfaces active at once.
+
+[interfaces]
+
+# Local auto-discovery (finds other Reticulum nodes on LAN)
+[[Default Interface]]
+  type = AutoInterface
+  enabled = yes
+
+# Connect to a public transport node
+[[RNS Testnet Amsterdam]]
+  type = TCPClientInterface
+  enabled = yes
+  target_host = amsterdam.connect.reticulum.network
+  target_port = 4965
+
+
+# View Example Config
+
+See a complete example configuration with all options documented:
+
+Copyrnsd --exampleconfig
+
+
+# Application Config Locations
+
+Application	  Config Directory
+
+Reticulum	  ~/.reticulum/
+NomadNet	  ~/.nomadnetwork/
+Sideband	  ~/.sideband/
+LXMF (lxmd)	  ~/.lxmd/
+
+
+# Enable Transport
+
+To allow your node to route traffic for other nodes (recommended for always-on servers):
+
+[reticulum]
+  enable_transport = yes
+
+# When to Enable Transport
+
+Enable this on Raspberry Pi or server nodes that are always running. Leave disabled on mobile devices to save battery.

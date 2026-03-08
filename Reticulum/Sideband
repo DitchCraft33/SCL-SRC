@@ -1,0 +1,57 @@
+## Sideband
+
+Graphical messaging client for Android and desktop.
+
+
+# What is Sideband?
+
+Sideband is a graphical LXMF messaging client that runs on Android, Linux, macOS, and Windows. 
+It provides encrypted messaging, voice calls, file sharing, and telemetry.
+
+Features:
+
+- End-to-end encrypted messaging
+- Voice calls over LoRa
+- Image and file transfers
+- Location sharing with offline maps
+- Telemetry and sensor data
+- Works without Google services (Android)
+
+
+# Installation
+
+> Android
+
+Download the APK from the Sideband releases page. No Google Play required.
+
+[ ] Download the .apk file
+[ ] Enable "Install from unknown sources" in Android settings
+[ ] Install the APK
+
+> Linux
+
+[ ] pip install sbapp
+[ ] sideband # from terminal.
+
+> macOS
+
+Download the disk image from releases, or install via pip:
+
+pip3 install sbapp
+
+> Windows
+
+Download the pre-built ZIP from releases, or use pip with Python 3.12:
+
+[ ] pip install sbapp
+
+
+# Configuration
+
+Sideband stores its config in ~/.sideband/
+
+Reticulum interfaces are configured in ~/.reticulum/config as usual.
+
+[ Tip ]
+
+Sideband can run its own Reticulum instance or connect to an existing rnsd daemon.

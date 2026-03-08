@@ -1,0 +1,327 @@
+## NomadNet Pages
+
+Build dynamic pages for your NomadNet node.
+
+
+# What are NomadNet Pages?
+
+NomadNet pages are micron-formatted (.mu) files that create browsable content on your node. 
+Pages can be static text or dynamic Python scripts that pull live data from APIs, run shell commands, or interact with users.
+
+
+# Page Locations
+
+Type			    Directory
+
+Pages			    ~/.nomadnetwork/storage/pages/
+Files (downloads)   ~/.nomadnetwork/storage/files/
+
+
+# Micron Markup Basics
+
+Micron is a lightweight markup language for NomadNet. 
+Here are the essential formatting codes:
+
+Code			         Effect
+
+`!			             Bold text
+`*			             Italic text
+`_			             Underline
+`c / `a			         Center / End center
+`Frrggbb		         Foreground color (hex RGB)
+`Brrggbb		         Background color
+`f / `b			         Reset foreground / background
+`[Text`:/page/file.mu]   Link to another page
+-=			             Horizontal divider
+>Heading		         Section heading
+`=			             Preformatted block (start/end)
+
+
+# What It Looks Like
+
+Here's how micron markup renders in NomadNet (terminal UI):
+
+┌─────────────────────────────────────────┐
+│         Welcome to My Node              │  <- `c`!text`!`a (centered, bold)
+│─────────────────────────────────────────│  <- -= (divider)
+│                                         │
+│  ► About                                │  <- >Heading
+│                                         │
+│    This is a Reticulum node running     │  <- plain text
+│    NomadNet. We share resources and     │
+│    stay connected off-grid.             │
+│                                         │
+│  ► Links                                │
+│                                         │
+│    [Articles]  [Tools]  [Contact]       │  <- `Ff00`[link`:/page]`f (red links)
+│                                         │
+└─────────────────────────────────────────┘
+
+
+# Terminal Colors
+
+NomadNet uses your terminal's color capabilities. 
+Colors specified in micron (like `Ff00` for red) render as ANSI colors. 
+Links are navigable with arrow keys.
+
+
+# Static Page Example
+
+A basic static page (save as index.mu):
+
+`c`!Welcome to My Node`!`a
+
+-=
+
+>About
+
+  This is a Reticulum node running NomadNet.
+  We share resources and stay connected off-grid.
+
+-=
+
+>Links
+
+  `Ff00`[Articles`:/page/articles.mu]`f
+  `Ff00`[Tools`:/page/tools.mu]`f
+  `Ff00`[Contact`:/page/contact.mu]`f
+
+
+# Dynamic Page Example
+
+Dynamic pages use Python to generate content. 
+Add the shebang and print formatted output:
+
+#!/usr/bin/env python3
+print("#!c=60")  # Refresh every 60 seconds
+
+from datetime import datetime
+import subprocess
+
+print("`c`!NODE STATUS`!`a")
+print("")
+print(f"Updated: {datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC')}")
+print("")
+print("-=")
+
+# Get system uptime
+try:
+    result = subprocess.run(["uptime", "-p"], capture_output=True, text=True)
+    print(f"Uptime: `!{result.stdout.strip()}`!")
+except:
+    print("Uptime: Unknown")
+
+print("")
+print("`Ff00`[Back to Home`:/page/index.mu]`f")
+Cache Control
+The #!c=60 directive tells NomadNet to cache the page for 60 seconds. Use #!c=0 for no caching (always regenerate).
+
+
+# Crypto Ticker (Live API)
+
+Fetches live prices from CoinGecko API:
+
+#!/usr/bin/env python3
+print("#!c=60")
+
+import urllib.request
+import json
+from datetime import datetime
+
+print("`c`!CRYPTO TICKER`!`a")
+print("")
+
+def fetch_prices():
+    url = "https://api.coingecko.com/api/v3/simple/price?ids=monero,bitcoin&vs_currencies=usd&include_24hr_change=true"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "NomadNet/1.0"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return json.loads(resp.read().decode())
+    except:
+        return None
+
+prices = fetch_prices()
+
+if prices:
+    xmr = prices.get("monero", {})
+    xmr_usd = xmr.get("usd", 0)
+    xmr_change = xmr.get("usd_24h_change", 0)
+    
+    color = "0f0" if xmr_change >= 0 else "f00"
+    sign = "+" if xmr_change >= 0 else ""
+    
+    print(">MONERO (XMR)")
+    print("")
+    print(f"  `F{color}`!${xmr_usd:,.2f}`!`f USD")
+    print(f"  `F{color}24h: {sign}{xmr_change:.2f}%`f")
+    
+    # Calculate contribution rates
+    if xmr_usd > 0:
+        print("")
+        print(">LFM CONTRIBUTION RATES")
+        print("")
+        print(f"  Article ($25):    `F0f0{25/xmr_usd:.4f} XMR`f")
+        print(f"  Field Doc ($10):  `F0f0{10/xmr_usd:.4f} XMR`f")
+else:
+    print("`Ff00Unable to fetch prices.`f")
+
+print("")
+print("`Ff00`[Back`:/page/index.mu]`f")
+
+
+# Cache Control
+
+The #!c=60 directive tells NomadNet to cache the page for 60 seconds. Use #!c=0 for no caching (always regenerate).
+
+
+# Further Examples
+
+A main landing page with navigation links:
+
+
+`c`Ff00`!TITAL`!`f`a
+`cSUB-TITLE`a
+`c`SLOGAN`f`a
+
+-=
+
+`c`Ff00`!`[ARTICLES`:/page/our_articles.mu]`!`f    `Ff00`!`[PROJECTS`:/page/projects.mu]`!`f    `Ff00`!`[RESOURCES`:/page/resources.mu]`!`f    `Ff00`!`[SHOP`:/page/shop.mu]`!`f`a
+
+-=
+
+>Mesh Network
+
+  `Ff00`!`[QUICK CHAT`:/page/chat.mu]`!`f
+  Real-time messaging bridged to Matrix #Nomadnet room.
+
+  `Ff00`[Node Status`:/page/node_stats.mu]`f
+  Live statistics for this propagation node.
+
+  `F777LXMF Direct:`f `F0f0lxmf@7a58372d270d58f6148946705a7ca333`f
+
+-=
+
+>Referances
+
+  `Ff00`!`[ReferenceOne`:/page/RefOne.mu]`!`f
+  Some recommendations.
+
+  `Ff00`[ReferenceTwo`:/page/RefTwo.mu]`f
+  Real-time alerts.
+
+  `Ff00`[ReferenceThree`:/page/RefThree.mu]`f
+  More References.
+
+-=
+
+>Live Data
+
+  `Ff00`!`[CRYPTO TICKER`:/page/crypto.mu]`!`f
+  Live XMR/BTC prices with contribution rates.
+
+  `Ff00`[GitHub Activity`:/page/github_feed.mu]`f
+  Recent commits from Our repositories.
+
+-=
+
+`c`F777Our Propagation Node`f`a
+`c`!SomePage.org`!`a
+
+
+# Crypto Ticker (Live API)
+
+Fetches live prices from CoinGecko API:
+
+#!/usr/bin/env python3
+print("#!c=60")
+
+import urllib.request
+import json
+from datetime import datetime
+
+print("`c`!CRYPTO TICKER`!`a")
+print("")
+
+def fetch_prices():
+    url = "https://api.coingecko.com/api/v3/simple/price?ids=monero,bitcoin&vs_currencies=usd&include_24hr_change=true"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "NomadNet/1.0"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return json.loads(resp.read().decode())
+    except:
+        return None
+
+prices = fetch_prices()
+
+if prices:
+    xmr = prices.get("monero", {})
+    xmr_usd = xmr.get("usd", 0)
+    xmr_change = xmr.get("usd_24h_change", 0)
+    
+    color = "0f0" if xmr_change >= 0 else "f00"
+    sign = "+" if xmr_change >= 0 else ""
+    
+    print(">MONERO (XMR)")
+    print("")
+    print(f"  `F{color}`!${xmr_usd:,.2f}`!`f USD")
+    print(f"  `F{color}24h: {sign}{xmr_change:.2f}%`f")
+    
+    # Calculate contribution rates
+    if xmr_usd > 0:
+        print("")
+        print(">OUR CONTRIBUTION RATES")
+        print("")
+        print(f"  Article ($25):    `F0f0{25/xmr_usd:.4f} XMR`f")
+        print(f"  Document ($10):  `F0f0{10/xmr_usd:.4f} XMR`f")
+else:
+    print("`Ff00Unable to fetch prices.`f")
+
+print("")
+print("`Ff00`[Back`:/page/index.mu]`f")
+
+
+# Interactive Chat
+
+The chat page demonstrates user input and database interaction. 
+Messages are bridged to Matrix via maubot.
+
+[ Page Types on Example Node ]
+
+Static            - shop.mu, projects.mu, resources.mu
+Dynamic (API)     - crypto.mu, propagation.mu, github_feed.mu
+Dynamic (System)  - node_stats.mu, nets.mu
+Interactive       - chat.mu, RefOne.mu (with input fields)
+
+
+# Input Fields
+
+Create interactive pages with input fields:
+
+Copy# Text input (width 20, name "callsign", default "N0CALL")
+`<20|callsign`N0CALL>
+
+# Submit button that links to processing page
+`[SUBMIT`:/page/process.mu`callsign]
+
+# Access in Python via environment variable
+import os
+callsign = os.environ.get("field_callsign", "")
+
+
+# Making Pages Executable
+
+Dynamic Python pages must be executable:
+
+Copychmod +x ~/.nomadnetwork/storage/pages/mypage.mu
+
+
+# Debugging Pages
+
+Test dynamic pages from the command line:
+
+cd ~/.nomadnetwork/storage/pages/
+python3 ./mypage.mu
+
+Check for syntax errors and verify output looks correct before accessing via NomadNet ...
+
+

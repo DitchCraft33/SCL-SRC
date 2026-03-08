@@ -1,0 +1,67 @@
+## LXST Voice Streaming
+
+Real-time audio and voice calls over Reticulum.
+
+
+# What is LXST?
+
+LXST (Lightweight Extensible Signal Transport) is a real-time streaming protocol for audio and voice over Reticulum. It provides end-to-end encrypted voice calls optimized for low-latency communication.
+
+Key Features:
+
+End-to-End Encryption - All streams encrypted with forward secrecy
+Low Latency	          - Optimized for real-time voice communication
+Multiple Codecs       - OPUS (4.5-96 kbps), Codec2 (450-3200 bps for HF/LoRa)
+Works on Any Link     - Adapts to available bandwidth automatically
+Voice Calls           - Real-time telephony over mesh networks
+
+
+# Codec Options
+
+Codec	  Bitrate		   Use Case
+
+OPUS	  4.5 - 96 kbps	   Internet, WiFi, high-bandwidth links
+Codec2	  450 - 3200 bps   HF radio, LoRa, extremely low bandwidth
+Raw PCM   VariableLocal    Testing, high-quality requirements
+
+[ Codec2 for Radio ]
+
+Codec2 at 700-1200 bps enables voice over HF radio and LoRa links where OPUS would be impossible. Quality is lower but intelligible.
+
+
+# Installation
+
+pip install lxst
+
+
+# Raspberry Pi Dependencies
+
+For audio I/O and Codec2 support on Raspberry Pi:
+
+sudo apt install python3-pyaudio codec2
+pip install smbus2 rpi-gpio
+
+
+# Using rnphone
+
+LXST includes rnphone, a command-line voice call application:
+
+# Start rnphone and wait for calls
+
+rnphone
+
+# Call a specific destination
+
+rnphone <destination_hash>
+
+
+# Integration with Sideband
+
+Sideband uses LXST for voice calls. If you have LXST installed, 
+Sideband can make encrypted voice calls over any Reticulum link,
+Including LoRa and HF radio.
+
+[ Development Status ]
+
+LXST is in early alpha therefor APIs may change ... 
+Check the GitHub repository for the latest documentation.

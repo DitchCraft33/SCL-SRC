@@ -1,0 +1,78 @@
+<html>
+<head>
+    <script> 
+        // SEC ... nosniff , CSP , X-Frame
+        // BOT ... noindex , AI-block
+    </script>
+
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline';">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta name="ai-crawlers" content="noindex, nofollow">
+
+    <script>
+        // Zero Flicker ... Pure Void
+        document.documentElement.style.background = "#000";
+        
+        // Stabilized ... Bracced Logic
+        document.documentElement.style.width = "auto";
+        document.documentElement.style.height = "auto";
+    </script>
+
+    <script>
+        // Guillotine ... Executes Before the BODY Exists
+        window.onload = function() {
+            const ghostVideo = document.createElement('video');
+
+            // Traverse ... End Credits
+            ghostVideo.src = "Aurora .webm";
+            ghostVideo.type = "video/webm";
+            ghostVideo.autoplay = true;
+            ghostVideo.loop = true;
+            ghostVideo.muted = true; // Required by Browsers to Autoplay ... No Jump Scares
+            ghostVideo.playsInline = true;
+        
+            // ABS Fixxed ... Standby Full Send
+            ghostVideo.style.position = "fixed";
+            ghostVideo.style.top = "50%";
+            ghostVideo.style.left = "50%";
+            ghostVideo.style.transform = "translate(-50%, -50%)"; // Dead Center
+            ghostVideo.style.objectFit = "scale-down";
+            
+            // Vertical Guides ... No Crop Lock
+            ghostVideo.style.maxWidth = "100%";
+            ghostVideo.style.maxHeight = "100%";
+            
+            // Attached to the ROOT ... Heads Will Roll 
+            document.documentElement.appendChild(ghostVideo);
+
+            // Agonal ... Audio
+            document.documentElement.onclick = function() {
+                if (ghostVideo.muted) {
+                    ghostVideo.muted = false;
+                    ghostVideo.play(); // Forced too Play ... Incase the Browser is Hesitant
+                } else {
+                    ghostVideo.muted = true;
+                }
+            };
+
+            // Elysium Trigger ... Full Screen on Flip
+            window.addEventListener("orientationchange", function() {
+                
+                // Elysium Maxxing ... Full Screen
+                if (document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen();
+                } 
+
+                // No Bad Apples ... Safari Support
+                else if (document.documentElement.webkitRequestFullscreen) {
+                    document.documentElement.webkitRequestFullscreen();
+                }
+            });
+        }; 
+    </script>
+</head>
+</html>

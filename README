@@ -1,0 +1,60 @@
+## What is Reticulum
+
+Reticulum is a cryptography-based networking stack that enables secure, private communications over any medium. 
+
+It works over WiFi, LoRa radio, packet radio, serial connections, and the internet - all at the same time.
+
+
+# Key Features
+
+Zero Configuration    - Works out of the box with automatic peer discovery
+End-to-End Encryption - All communications are encrypted by default
+Works Anywhere        - Runs on Raspberry Pi, laptops, phones, even microcontrollers
+Low Bandwidth         - Operates on links as slow as 5 bits per second
+No Internet Required  - Build mesh networks that work offline
+
+
+# The Reticulum Ecosystem
+
+Application   Purpose						             Interface
+
+rnsd		  Network daemon - keeps Reticulum running   Background service
+NomadNet	  Messaging, pages, file sharing			 Terminal (text UI)
+Sideband	  Messaging, voice, maps, telemetry		     Graphical (Android/Desktop)
+lxmd		  Message propagation node			         Background service
+LXST		  Real-time audio/voice streaming			 Library + rnphone example
+
+
+# Installation 		 - Platform-specific installation instructions
+# Configuration 	 - Understanding config files and basic setup
+# Interfaces 		 - Connect Reticulum to different networks and radios
+# NomadNet 		     - Terminal-based messaging and network browser
+# NomadNet Pages 	 - Build dynamic pages for your NomadNet node
+# Sideband 		     - Graphical messaging client for Android and desktop
+# LXST               - Real-time audio and voice calls over Reticulum
+# Utilities 		 - Command-line tools included with Reticulum
+# Public Nodes 		 - Connect to the global Reticulum network
+# Troubleshooting 	 - Common issues and solutions
+
+
+# GitHub Resources 
+
+All official Reticulum software is maintained by Mark Qvist on GitHub.
+
+Repository   Description			      URL
+
+Reticulum	 Core networking stack		  github.com/markqvist/Reticulum
+NomadNet	 Terminal messaging client	  github.com/markqvist/NomadNet
+Sideband	 Graphical messaging client   github.com/markqvist/Sideband
+LXMF		 Messaging protocol		      github.com/markqvist/LXMF
+LXST		 Real-time audio streaming	  github.com/markqvist/LXST
+RNode		 LoRa hardware firmware		  github.com/markqvist/RNode_Firmware
+LoRaMon		 LoRa traffic monitor		  github.com/markqvist/LoRaMon
+
+
+# Documentation
+
+Reticulum Manual     - markqvist.github.io/Reticulum/manual/
+API Reference        - markqvist.github.io/Reticulum/reference.html
+NomadNet Guide       - github.com/markqvist/NomadNet README
+

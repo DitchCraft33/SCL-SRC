@@ -1,0 +1,136 @@
+## Utilities
+
+Command-line tools included with Reticulum.
+
+
+# rnsd - Network Daemon
+
+Runs Reticulum as a persistent service. Required for other programs to use the network.
+
+# Start daemon
+
+rnsd
+
+# Start as service (logs to file)
+
+rnsd -s
+
+# Show example config
+rnsd --exampleconfig
+
+
+# rnstatus - View Status
+
+Shows the status of all configured interfaces (like ifconfig).
+
+# Show all interfaces
+
+rnstatus
+
+# Filter by interface name
+
+rnstatus rnode
+
+# JSON output (for scripts)
+
+rnstatus -j
+
+
+# rnpath - Path Discovery
+
+Look up and display paths to destinations on the network.
+
+# Find path to a destination
+
+rnpath <destination_hash>
+
+# Show all known paths
+
+rnpath -t
+
+
+# rnprobe - Connectivity Test
+
+Test connectivity to a destination (like ping). 
+The destination must support probe replies.
+
+# Probe a destination
+
+rnprobe <destination_name> <destination_hash>
+
+# Probe with larger packet
+
+rnprobe <destination_hash> -s 256
+
+
+# rncp - File Transfer
+
+Transfer files securely between Reticulum nodes.
+
+# Receive files (run on receiving machine)
+
+rncp --listen
+
+# Send a file
+
+rncp file.tar.gz <destination_hash>
+
+# Fetch a file from remote
+
+rncp --fetch remote_file.txt <destination_hash>
+
+
+# rnx - Remote Command
+
+Execute commands on remote systems.
+
+# Listen for commands (on remote machine)
+
+rnx --listen
+
+# Execute a command
+
+rnx <destination_hash> "ls -la"
+
+# Interactive shell
+
+rnx <destination_hash> -x
+
+[ Security ]
+
+Only allow remote command execution from trusted identities. 
+Configure allowed identities in rnx settings.
+
+
+# rnid - Identity Management
+
+Generate and manage Reticulum identities, encrypt/decrypt files.
+
+# Generate new identity
+
+rnid -g ./my_identity
+
+# Show identity info
+
+rnid -i ./my_identity -p
+
+# Encrypt a file for a destination
+
+rnid -i <destination_hash> -e file.txt
+
+# Decrypt a file
+
+rnid -i ./my_identity -d file.txt.rfe
+
+
+# lxmd - LXMF Daemon
+
+Run an LXMF message propagation node.
+
+# Run as propagation node
+
+lxmd --propagation-node
+
+# Show example config
+
+lxmd --exampleconfig
